@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Sort SMS from unknown senders with your own rules. SMS Filter+ filters on your iPhone, even offline." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SMS Filter+ — Custom SMS filtering for iPhone" />
+    <meta property="og:description" content="Sort SMS from unknown senders with your own rules. SMS Filter+ filters on your iPhone, even offline." />
+    <meta property="og:url" content="https://morecats.github.io/sms-filter/" />
+    <meta property="og:image" content="https://morecats.github.io/sms-filter/assets/app-icon.webp" />
+    <link rel="canonical" href="https://morecats.github.io/sms-filter/" />
+    <link rel="icon" href="./assets/app-icon.webp" type="image/webp" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./product.js" defer></script>
+    <title>SMS Filter+ — Custom SMS filtering for iPhone</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-content">
+        <a class="site-brand" href="../">MORECATS</a>
+        <nav id="languages" class="languages" aria-label="Language" hidden>
+          <span id="language-highlight" class="language-highlight" aria-hidden="true"></span>
+          <button type="button" data-language="en" lang="en" aria-pressed="true"><span>EN</span></button>
+          <button type="button" data-language="zh-Hans" lang="zh-Hans" aria-pressed="false"><span>简体</span></button>
+          <button type="button" data-language="zh-Hant" lang="zh-Hant" aria-pressed="false"><span>繁體</span></button>
+          <button type="button" data-language="ja" lang="ja" aria-pressed="false"><span>日本語</span></button>
+          <button type="button" data-language="th" lang="th" aria-pressed="false"><span>ไทย</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="product">
+      <section class="intro" aria-labelledby="app-name">
+        <div class="app-brand">
+          <img class="app-icon" src="./assets/app-icon.webp" width="76" height="76" alt="" />
+          <h1 id="app-name">SMS Filter+</h1>
+        </div>
+
+        <ul id="features" class="features" role="list">
+          <li class="feature">
+            <img src="./assets/onboarding-bubble.webp" width="52" height="52" alt="" />
+            <div>
+              <strong>Classify Your Messages</strong>
+              <p>Allow SMS from unknown senders or sort them into Transactions, Promotions, or Junk.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img src="./assets/onboarding-shapes.webp" width="52" height="52" alt="" />
+            <div>
+              <strong>Customize Your Filters</strong>
+              <p>Match phone numbers and keywords, or use regular expressions for more precise rules.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img src="./assets/onboarding-lock.webp" width="52" height="52" alt="" />
+            <div>
+              <strong>Privacy Matters</strong>
+              <p>All filters run offline. We don’t collect any information from you.</p>
+            </div>
+          </li>
+        </ul>
+
+        <a class="store-link" href="https://apps.apple.com/app/id1314415052">
+          <img id="download-badge" src="../wallpaper-daily/assets/app-store-en-us.svg" width="131" height="48" alt="Download on the App Store" />
+        </a>
+      </section>
+
+      <section id="preview" class="preview" aria-label="App previews">
+        <div class="preview-phone">
+          <div id="preview-track" class="preview-track">
+            <img src="./assets/en/filters.webp" width="690" height="1422"
+              alt="SMS Filter+ list of custom filters on iPhone Air" fetchpriority="high" />
+          </div>
+        </div>
+        <div id="preview-picker" class="preview-picker" role="group" aria-label="Choose a preview" hidden>
+          <button id="preview-previous" class="preview-arrow preview-previous" type="button" aria-label="Previous preview">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="preview-dot" type="button" aria-label="Filter list" aria-pressed="true">
+            <span class="preview-indicator" aria-hidden="true"><span class="preview-fill"></span></span>
+          </button>
+          <button class="preview-dot" type="button" aria-label="Order messages" aria-pressed="false">
+            <span class="preview-indicator" aria-hidden="true"><span class="preview-fill"></span></span>
+          </button>
+          <button class="preview-dot" type="button" aria-label="Financial messages" aria-pressed="false">
+            <span class="preview-indicator" aria-hidden="true"><span class="preview-fill"></span></span>
+          </button>
+          <button class="preview-dot" type="button" aria-label="Junk messages" aria-pressed="false">
+            <span class="preview-indicator" aria-hidden="true"><span class="preview-fill"></span></span>
+          </button>
+          <button class="preview-dot" type="button" aria-label="Test a filter" aria-pressed="false">
+            <span class="preview-indicator" aria-hidden="true"><span class="preview-fill"></span></span>
+          </button>
+          <button id="preview-next" class="preview-arrow preview-next" type="button" aria-label="Next preview">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <span id="preview-status" class="visually-hidden" role="status">Filter list</span>
+      </section>
+    </main>
+  </body>
+</html>
