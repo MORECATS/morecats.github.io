@@ -9,9 +9,20 @@
   --accent: #0066cc;
   --site-header-height: calc(64px + env(safe-area-inset-top));
   --content-width: 1024px;
+  --product-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  --product-gap: clamp(32px, 7vw, 112px);
+  --intro-panel-outset: clamp(12px, 2vw, 26px);
+  --preview-phone-width: 320px;
+  --preview-picker-width: 298px;
   --side-padding: clamp(20px, 6vw, 72px);
   --left-padding: max(var(--side-padding), env(safe-area-inset-left));
   --right-padding: max(var(--side-padding), env(safe-area-inset-right));
+}
+
+@supports (height: 100svh) {
+  :root {
+    --preview-phone-width: min(320px, max(215px, calc((100svh - 180px) * 0.485232)));
+  }
 }
 
 * { box-sizing: border-box; }
@@ -176,9 +187,9 @@ button:focus-visible {
 .product {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: var(--product-columns);
   align-items: center;
-  gap: clamp(32px, 7vw, 112px);
+  gap: var(--product-gap);
   padding-top: 20px;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
@@ -194,7 +205,7 @@ button:focus-visible {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * clamp(12px, 2vw, 26px));
+  inset: calc(-1 * var(--intro-panel-outset));
   border: 1px solid #e8e8ed;
   border-radius: 28px;
   corner-shape: superellipse(1.25);
@@ -295,8 +306,7 @@ button:focus-visible {
 
 .preview-phone {
   position: relative;
-  width: min(100%, 320px);
-  width: min(100%, 320px, max(215px, calc((100svh - 180px) * 0.485232)));
+  width: min(100%, var(--preview-phone-width));
   aspect-ratio: 690 / 1422;
 }
 
@@ -409,6 +419,29 @@ button:focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (width > 760px) {
+  .site-header-content {
+    display: grid;
+    grid-template-columns: var(--product-columns);
+    column-gap: var(--product-gap);
+  }
+
+  .site-brand {
+    justify-self: start;
+    margin-inline-start: calc(-1 * var(--intro-panel-outset));
+  }
+
+  .languages {
+    justify-self: end;
+    margin-inline-start: 0;
+    /* Match the right edge of the wider item in the centered preview column. */
+    --preview-visible-width: max(min(100%, var(--preview-phone-width)), var(--preview-picker-width));
+    margin-inline-end: calc((100% - var(--preview-visible-width)) / 2);
+  }
+
+  .preview-picker { width: var(--preview-picker-width); }
 }
 
 @media (max-width: 760px) {
