@@ -19,6 +19,7 @@
 
   function finishWallpaperTransition(target) {
     if (target !== wallpaper) return;
+    document.documentElement.style.setProperty("--canvas-wallpaper", `url("${CSS.escape(target.src)}")`);
     target.style.opacity = "1";
     for (const animation of wallpaperAnimations.values()) animation.cancel();
     wallpaperAnimations.clear();

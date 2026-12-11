@@ -11,7 +11,11 @@
   color-scheme: dark;
   font-family: "Roboto Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-optical-sizing: auto;
-  background: #111820;
+  --wallpaper-shade:
+    linear-gradient(90deg, rgb(0 0 0 / 56%), rgb(0 0 0 / 18%) 48%, transparent 78%),
+    linear-gradient(transparent 68%, rgb(0 0 0 / 42%));
+  /* Safari can expose the document canvas beyond fixed elements at the screen edges. */
+  background: var(--wallpaper-shade), var(--canvas-wallpaper, url("./assets/default-wallpaper.jpg")) center / cover no-repeat #111820;
   color: #fff;
 }
 
@@ -88,6 +92,7 @@
 body {
   margin: 0;
   min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -97,8 +102,11 @@ body {
 .wallpaper-shade {
   position: fixed;
   inset: 0;
+  top: calc(0px - env(safe-area-inset-top, 0px));
   width: 100%;
   height: 100%;
+  /* Extend the image and shade together behind translucent browser controls. */
+  height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
@@ -113,9 +121,7 @@ body {
 
 .wallpaper-shade {
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 56%), rgb(0 0 0 / 18%) 48%, transparent 78%),
-    linear-gradient(transparent 68%, rgb(0 0 0 / 42%));
+  background: var(--wallpaper-shade);
 }
 
 #app {
@@ -228,8 +234,8 @@ body {
     padding: calc(80px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 40px max(24px, env(safe-area-inset-left));
   }
 
-  .wallpaper-shade {
-    background: linear-gradient(transparent, rgb(0 0 0 / 30%) 30%, rgb(0 0 0 / 72%) 100%);
+  :root {
+    --wallpaper-shade: linear-gradient(transparent, rgb(0 0 0 / 30%) 30%, rgb(0 0 0 / 72%) 100%);
   }
 
   .photo-credit {
